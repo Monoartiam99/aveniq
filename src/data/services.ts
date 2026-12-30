@@ -1,3 +1,8 @@
+import serviceWebDevImage from '../assets/images/service_web_dev_1798630564719.jpg';
+import serviceMobileAppImage from '../assets/images/service_mobile_app_1798630567222.jpg';
+import serviceAiCreativeImage from '../assets/images/service_ai_creative_1798630567149.jpg';
+import serviceCreativeProdImage from '../assets/images/service_creative_prod_1798630568582.jpg';
+
 export type ServiceVisualType =
   | 'photo-web'
   | 'photo-mobile'
@@ -55,7 +60,7 @@ export const SERVICES: ServiceItem[] = [
       {step: 'Launch & Stewardship', detail: 'Deploy cleanly with monitoring, backup routines, and scheduled maintenance.'},
     ],
     visualType: 'photo-web',
-    imageSrc: '/src/assets/images/service_web_dev_1798630564719.jpg',
+    imageSrc: serviceWebDevImage,
     imageAlt: 'Minimalist laptop and smartphone displaying clean responsive editorial website grids on a pale stone desk',
     layoutSpan: 'wide',
     surface: 'muted',
@@ -90,7 +95,7 @@ export const SERVICES: ServiceItem[] = [
       {step: 'Release & Lifecycle Support', detail: 'Prepare store submissions, telemetry checks, and ongoing maintenance.'},
     ],
     visualType: 'photo-mobile',
-    imageSrc: '/src/assets/images/service_mobile_app_1798630567222.jpg',
+    imageSrc: serviceMobileAppImage,
     imageAlt: 'Two modern titanium smartphones floating above a white architectural plinth showing minimalist mobile UI',
     layoutSpan: 'narrow',
     surface: 'light',
@@ -124,7 +129,7 @@ export const SERVICES: ServiceItem[] = [
       {step: 'Testing & Iteration', detail: 'Review live performance signals to produce informed next-round creatives.'},
     ],
     visualType: 'photo-ai',
-    imageSrc: '/src/assets/images/service_ai_creative_1798630567149.jpg',
+    imageSrc: serviceAiCreativeImage,
     imageAlt: 'Frosted optical glass prism refracting a crisp electric blue beam of light on a bright white cyclorama',
     layoutSpan: 'narrow',
     surface: 'light',
@@ -229,7 +234,7 @@ export const SERVICES: ServiceItem[] = [
       {step: 'Multi-Format Delivery', detail: 'Export crisp master files and platform-optimized social derivatives.'},
     ],
     visualType: 'photo-production',
-    imageSrc: '/src/assets/images/service_creative_prod_1798630568582.jpg',
+    imageSrc: serviceCreativeProdImage,
     imageAlt: 'Creative director working at a minimalist video editing desk with calibrated reference monitor and cinema lens',
     layoutSpan: 'standard',
     surface: 'light',

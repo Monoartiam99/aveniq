@@ -33,7 +33,11 @@ export function FaqAccordion({items}: FaqAccordionProps) {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="shrink-0 mt-0.5 w-7 h-7 flex items-center justify-center border border-[#EAEAEA] text-[#171717] group-hover:border-[#4568FF] group-hover:text-[#4568FF] transition-colors rounded-[2px]"
+                  className={`shrink-0 mt-0.5 w-7 h-7 flex items-center justify-center border transition-colors rounded-[2px] ${
+                    isOpen
+                      ? 'border-[#4568FF] text-[#4568FF] bg-[#4568FF]/5'
+                      : 'border-[#EAEAEA] text-[#171717] group-hover:border-[#4568FF] group-hover:text-[#4568FF]'
+                  }`}
                 >
                   {isOpen ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
                 </span>
@@ -44,7 +48,7 @@ export function FaqAccordion({items}: FaqAccordionProps) {
                 id={`faq-panel-${item.id}`}
                 role="region"
                 aria-labelledby={`faq-trigger-${item.id}`}
-                className="pb-6 pr-12"
+                className="faq-panel-enter pb-6 pr-12"
               >
                 <p className="text-[15px] leading-[1.7] text-[#707070] max-w-[68ch]">
                   {item.answer}

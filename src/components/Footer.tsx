@@ -28,7 +28,7 @@ export function Footer() {
             <h3 className="font-display text-[13px] font-semibold text-[#171717]">
               Company
             </h3>
-            <ul className="space-y-2.5 text-[14px] text-[#707070]">
+            <ul className="space-y-3 text-[14px] text-[#707070]">
               <li>
                 <Link to="/" className="hover:text-[#171717] transition-colors">
                   Home
@@ -62,7 +62,7 @@ export function Footer() {
             <h3 className="font-display text-[13px] font-semibold text-[#171717]">
               Services
             </h3>
-            <ul className="space-y-2.5 text-[14px] text-[#707070]">
+            <ul className="space-y-3 text-[14px] text-[#707070]">
               {SERVICES.map((service) => (
                 <li key={service.id}>
                   <Link
@@ -81,7 +81,7 @@ export function Footer() {
             <h3 className="font-display text-[13px] font-semibold text-[#171717]">
               Contact & Social
             </h3>
-            <div className="space-y-2.5 text-[14px] text-[#707070]">
+            <div className="space-y-3 text-[14px] text-[#707070]">
               <p>
                 <a
                   href={`mailto:${SITE_CONFIG.contact.email}`}

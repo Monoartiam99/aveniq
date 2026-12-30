@@ -45,7 +45,7 @@ export function WorkPage() {
 
           {/* Interactive Category Filter */}
           <div
-            role="tablist"
+            role="group"
             aria-label="Filter portfolio projects"
             className="mt-12 flex items-center gap-2 overflow-x-auto border-b border-[#EAEAEA]"
           >
@@ -59,11 +59,10 @@ export function WorkPage() {
               return (
                 <button
                   key={category}
-                  role="tab"
                   type="button"
-                  aria-selected={active}
+                  aria-pressed={active}
                   onClick={() => setActiveCategory(category)}
-                  className={`px-4 py-3 text-[13.5px] font-medium whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer min-h-[42px] inline-flex items-center gap-1.5 ${
+                  className={`px-4 py-3 text-[14px] font-medium whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer min-h-[44px] inline-flex items-center gap-2 ${
                     active
                       ? 'border-[#4568FF] text-[#171717]'
                       : 'border-transparent text-[#707070] hover:text-[#171717]'

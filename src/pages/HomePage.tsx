@@ -12,8 +12,7 @@ import {ProjectCard} from '../components/ProjectCard';
 import {FaqAccordion} from '../components/FaqAccordion';
 import {Reveal} from '../components/Reveal';
 import {AveniqSymbol} from '../components/AveniqLogo';
-
-const HERO_IMAGE = '/src/assets/images/hero_aveniq_abstract_1798630565260.jpg';
+import heroImage from '../assets/images/hero_aveniq_abstract_1798630565260.jpg';
 
 const PILLARS = [
   {
@@ -65,7 +64,7 @@ const ADVANTAGES = [
     number: '05',
     title: 'Transparent Collaboration',
     description:
-      'Straightforward timelines, clear scope definitions, honest reporting, and direct communication across international time zones.',
+      'Straightforward timelines, clear scope definitions, honest reporting, and direct communication with our team—no chatbots or automated queues—across international time zones.',
   },
 ];
 
@@ -117,25 +116,27 @@ export function HomePage() {
       <section className="relative overflow-hidden border-b border-[#EAEAEA]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10 pt-14 pb-16 md:pt-20 md:pb-24 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-            <div className="lg:col-span-6 space-y-7">
-              <p className="font-display text-[12px] font-semibold tracking-[0.18em] uppercase text-[#4568FF]">
-                Your Digital Growth Partner
-              </p>
+            <div className="lg:col-span-6">
+              <div className="space-y-4">
+                <p className="font-display text-[12px] font-semibold tracking-[0.18em] uppercase text-[#4568FF]">
+                  Your Digital Growth Partner
+                </p>
 
-              <h1 className="font-display text-[clamp(2.65rem,5.2vw,4.5rem)] font-bold leading-[1.03] tracking-[-0.035em] text-[#171717]">
-                Make Digital Matter.
-              </h1>
+                <h1 className="font-display text-[clamp(2.65rem,5.2vw,4.5rem)] font-bold leading-[1.03] tracking-[-0.035em] text-[#171717]">
+                  Make Digital Matter.
+                </h1>
 
-              <p className="font-display text-[20px] md:text-[23px] font-medium leading-[1.35] tracking-[-0.015em] text-[#171717]/90 max-w-[26ch]">
-                We build digital experiences that move businesses forward.
-              </p>
+                <p className="font-display text-[20px] md:text-[23px] font-medium leading-[1.35] tracking-[-0.015em] text-[#262626] max-w-[26ch]">
+                  We build digital experiences that move businesses forward.
+                </p>
 
-              <p className="text-[16px] leading-[1.7] text-[#707070] max-w-[50ch]">
-                From powerful websites and applications to intelligent advertising and creative
-                marketing, we help businesses build, manage and grow their digital presence.
-              </p>
+                <p className="text-[16px] leading-[1.7] text-[#5C5C5C] max-w-[50ch]">
+                  From powerful websites and applications to intelligent advertising and creative
+                  marketing, we help businesses build, manage and grow their digital presence.
+                </p>
+              </div>
 
-              <div className="pt-2 flex flex-wrap items-center gap-3.5">
+              <div className="mt-8 flex flex-wrap items-center gap-4">
                 <LinkButton to="/contact" variant="primary" size="lg">
                   Start a Project
                   <ArrowRight className="w-4 h-4" />
@@ -149,14 +150,15 @@ export function HomePage() {
             <div className="lg:col-span-6">
               <div className="relative border border-[#EAEAEA] bg-white overflow-hidden">
                 <MediaFrame
-                  src={HERO_IMAGE}
+                  src={heroImage}
                   alt="Abstract minimalist architectural 3D sculpture made of frosted glass, brushed silver rings, and matte white planes with subtle electric blue edge lighting"
                   aspectClass="aspect-[16/11] lg:aspect-[4/3]"
                   loading="eager"
+                  fetchPriority="high"
                   fallbackLabel="AVENIQ DIGITAL — Architectural Glass & Chrome Form"
                 />
               </div>
-              <div className="mt-3.5 flex items-center justify-between text-[12px] text-[#707070]">
+              <div className="mt-4 flex items-center justify-between text-[12px] text-[#707070]">
                 <span>Global Digital Agency</span>
                 <span>Technology · Creativity · Marketing</span>
               </div>
@@ -164,6 +166,30 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* CAPABILITY INDEX STRIP */}
+      <nav
+        aria-label="Core Capabilities"
+        className="border-b border-[#EAEAEA] bg-[#F4F5F7]/65"
+      >
+        <div className="max-w-[1280px] mx-auto px-6 md:px-10">
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 divide-[#EAEAEA] -mx-6 md:-mx-10 px-6 md:px-10">
+            {SERVICES.map((service) => (
+              <li key={service.id}>
+                <Link
+                  to={`/services/${service.slug}`}
+                  className="group flex items-center gap-3 py-4 pr-4 text-[13px] font-medium text-[#171717] hover:text-[#4568FF] transition-colors min-h-[44px]"
+                >
+                  <span className="font-display text-[12px] font-semibold text-[#4568FF] tabular-nums">
+                    {service.number}
+                  </span>
+                  <span className="truncate">{service.shortTitle}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
 
       {/* SECTION 3: INTRODUCTION */}
       <section className="py-20 md:py-28 border-b border-[#EAEAEA] bg-[#FFFFFF]">
@@ -526,7 +552,7 @@ export function HomePage() {
 
           {/* Interactive Category Filter Bar */}
           <div
-            role="tablist"
+            role="group"
             aria-label="Filter concept projects by category"
             className="flex items-center gap-2 overflow-x-auto pb-2 mb-12 border-b border-[#EAEAEA]"
           >
@@ -535,11 +561,10 @@ export function HomePage() {
               return (
                 <button
                   key={category}
-                  role="tab"
                   type="button"
-                  aria-selected={active}
+                  aria-pressed={active}
                   onClick={() => setActiveCategory(category)}
-                  className={`px-4 py-2.5 text-[13.5px] font-medium whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer min-h-[40px] ${
+                  className={`px-4 py-3 text-[14px] font-medium whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer min-h-[44px] ${
                     active
                       ? 'border-[#4568FF] text-[#171717]'
                       : 'border-transparent text-[#707070] hover:text-[#171717]'
@@ -698,17 +723,17 @@ export function HomePage() {
                   Let&apos;s create what&apos;s next.
                 </h2>
                 <p className="text-[17px] leading-[1.65] text-white/75 max-w-[50ch]">
-                  Have an idea, a business or a project in mind? Let&apos;s turn it into something
-                  meaningful.
+                  Have an idea, a business or a project in mind? Reach out and talk directly with
+                  our team—no chatbots, no automated scripts.
                 </p>
               </div>
-              <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3.5">
+              <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-4">
                 <LinkButton to="/contact" variant="primary" size="lg">
                   Start a Project
                   <ArrowRight className="w-4 h-4" />
                 </LinkButton>
-                <LinkButton to="/contact" variant="outline-light" size="lg">
-                  Contact Us
+                <LinkButton to="/work" variant="outline-light" size="lg">
+                  Explore Our Work
                 </LinkButton>
               </div>
             </div>
