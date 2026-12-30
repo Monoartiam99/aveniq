@@ -264,20 +264,31 @@ async function startServer() {
   });
 
   if (!isProd) {
-    const {createServer: createViteServer} = await import('vite');
+    
+  // Start Vite in development mode, or when no production build exists.
+  const distDir = path.resolve(__dirname, 'dist');
+  const productionIndex = path.join(distDir, 'index.html');
+  const hasProductionBuild = fs.existsSync(productionIndex);
+
+  if (!isProd || !hasProductionBuild) {
+    const { createServer: createViteServer } = await import('vite');
+
     const vite = await createViteServer({
-      server: {middlewareMode: true},
+      server: {
+        middlewareMode: true,
+      },
       appType: 'spa',
     });
+
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(__dirname, 'dist');
-    if (fs.existsSync(distDir)) {
-      app.use(express.static(distDir));
-      app.get('*', (_req, res) => {
-        res.sendFile(path.join(distDir, 'index.html'));
-      });
-    }
+    app.use(express.static(distDir));
+
+    app.get('*', (_req, res) => {
+      res.sendFile(productionIndex);
+    });
+  }
+
   }
 
   app.listen(PORT, '0.0.0.0', () => {
