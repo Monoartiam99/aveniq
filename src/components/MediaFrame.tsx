@@ -8,6 +8,8 @@ interface MediaFrameProps {
   className?: string;
   imgClassName?: string;
   loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
+  decoding?: 'async' | 'sync' | 'auto';
   fallbackLabel?: string;
 }
 
@@ -18,6 +20,8 @@ export function MediaFrame({
   className = '',
   imgClassName = '',
   loading = 'lazy',
+  fetchPriority,
+  decoding = 'async',
   fallbackLabel,
 }: MediaFrameProps) {
   const [hasError, setHasError] = useState(false);
@@ -31,6 +35,8 @@ export function MediaFrame({
           src={src}
           alt={alt}
           loading={loading}
+          decoding={decoding}
+          fetchPriority={fetchPriority}
           referrerPolicy="no-referrer"
           onError={() => setHasError(true)}
           className={`w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${imgClassName}`}
@@ -166,7 +172,7 @@ export function SocialMediaArtwork({className = ''}: {className?: string}) {
           <text x="16" y="112" fill="#171717" fontFamily="Space Grotesk, sans-serif" fontSize="12" fontWeight="600">
             Instagram
           </text>
-          <text x="16" y="130" fill="#707070" fontFamily="DM Sans, sans-serif" fontSize="11">
+          <text x="16" y="130" fill="#707070" fontFamily="DM Sans, sans-serif" fontSize="12">
             Reels · Carousels
           </text>
 
@@ -178,7 +184,7 @@ export function SocialMediaArtwork({className = ''}: {className?: string}) {
           <text x="172" y="112" fill="#171717" fontFamily="Space Grotesk, sans-serif" fontSize="12" fontWeight="600">
             LinkedIn
           </text>
-          <text x="172" y="130" fill="#707070" fontFamily="DM Sans, sans-serif" fontSize="11">
+          <text x="172" y="130" fill="#707070" fontFamily="DM Sans, sans-serif" fontSize="12">
             Thought Leadership
           </text>
 
@@ -189,7 +195,7 @@ export function SocialMediaArtwork({className = ''}: {className?: string}) {
           <text x="328" y="112" fill="#171717" fontFamily="Space Grotesk, sans-serif" fontSize="12" fontWeight="600">
             Facebook
           </text>
-          <text x="328" y="130" fill="#707070" fontFamily="DM Sans, sans-serif" fontSize="11">
+          <text x="328" y="130" fill="#707070" fontFamily="DM Sans, sans-serif" fontSize="12">
             Community · Updates
           </text>
 

@@ -21,6 +21,17 @@ export function Navbar() {
   }, [location.pathname]);
 
   useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
+  useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, {passive: true});
@@ -61,8 +72,9 @@ export function Navbar() {
               <Link
                 key={item.to}
                 to={item.to}
+                aria-current={active ? 'page' : undefined}
                 data-active={active ? 'true' : 'false'}
-                className={`nav-link-underline text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
+                className={`nav-link-underline text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 py-2 ${
                   active ? 'text-[#171717]' : 'text-[#707070] hover:text-[#171717]'
                 }`}
               >
@@ -75,7 +87,7 @@ export function Navbar() {
         {/* Zone 3: Single Primary Action + Mobile Trigger */}
         <div className="flex items-center gap-3 shrink-0">
           <div className="hidden md:block">
-            <LinkButton to="/contact" variant="dark" size="sm">
+            <LinkButton to="/contact" variant="primary" size="sm">
               Contact Us
             </LinkButton>
           </div>
@@ -108,6 +120,7 @@ export function Navbar() {
                 <Link
                   key={item.to}
                   to={item.to}
+                  aria-current={active ? 'page' : undefined}
                   onClick={() => setMobileOpen(false)}
                   className={`flex items-center min-h-[46px] px-2 text-[16px] font-medium border-b border-[#F4F5F7] transition-colors ${
                     active ? 'text-[#4568FF]' : 'text-[#171717] hover:text-[#4568FF]'

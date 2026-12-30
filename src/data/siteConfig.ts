@@ -146,7 +146,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-quotation',
     question: 'How can we receive a project quotation?',
     answer:
-      'Share your goals, required services, timeline, and estimated budget through our Contact page. After reviewing your brief, we schedule a focused discovery conversation and prepare a clear, itemized proposal and scope outline.',
+      'Share your goals, required services, timeline, and estimated budget through our Contact page. Every inquiry is read and answered directly by our team—never a chatbot—followed by a focused discovery conversation and a clear, itemized proposal.',
   },
   {
     id: 'faq-support',

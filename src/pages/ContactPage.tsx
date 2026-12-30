@@ -157,6 +157,10 @@ export function ContactPage() {
         status: 'error',
         message: 'Please review the highlighted fields before sending your brief.',
       });
+      const firstErrorKey = Object.keys(fieldErrors)[0];
+      if (firstErrorKey) {
+        document.getElementById(firstErrorKey)?.focus();
+      }
       return;
     }
 
@@ -230,7 +234,7 @@ export function ContactPage() {
   };
 
   const inputBase =
-    'w-full bg-white border px-4 py-3 text-[15px] text-[#171717] placeholder:text-[#9A9A9A] rounded-[3px] transition-colors focus:border-[#4568FF] focus:outline-none min-h-[46px]';
+    'w-full bg-white border px-4 py-3 text-[15px] text-[#171717] placeholder:text-[#767676] rounded-[3px] transition-colors focus:border-[#4568FF] focus:outline-none min-h-[46px]';
 
   return (
     <div className="bg-white">
@@ -491,19 +495,35 @@ export function ContactPage() {
                       required
                       rows={5}
                       aria-invalid={Boolean(errors.description)}
-                      aria-describedby={errors.description ? 'description-error' : undefined}
+                      aria-describedby={
+                        errors.description ? 'description-error description-hint' : 'description-hint'
+                      }
                       value={values.description}
                       onChange={(e) => updateField('description', e.target.value)}
                       placeholder="Outline your goals, key deliverables, timeline, and any references."
-                      className={`w-full bg-white border px-4 py-3 text-[15px] text-[#171717] placeholder:text-[#9A9A9A] rounded-[3px] transition-colors focus:border-[#4568FF] focus:outline-none resize-y ${
+                      className={`w-full bg-white border px-4 py-3 text-[15px] text-[#171717] placeholder:text-[#767676] rounded-[3px] transition-colors focus:border-[#4568FF] focus:outline-none resize-y ${
                         errors.description ? 'border-red-600' : 'border-[#EAEAEA]'
                       }`}
                     />
-                    {errors.description && (
-                      <p id="description-error" className="mt-1.5 text-[12.5px] text-red-700">
-                        {errors.description}
+                    <div className="mt-1.5 flex items-center justify-between gap-4">
+                      {errors.description ? (
+                        <p id="description-error" className="text-[12.5px] text-red-700">
+                          {errors.description}
+                        </p>
+                      ) : (
+                        <span />
+                      )}
+                      <p
+                        id="description-hint"
+                        className={`text-[12px] tabular-nums shrink-0 ${
+                          values.description.trim().length >= 20
+                            ? 'text-emerald-700'
+                            : 'text-[#707070]'
+                        }`}
+                      >
+                        {values.description.trim().length} / 20 min characters
                       </p>
-                    )}
+                    </div>
                   </div>
 
                   {/* Honest Submission Feedback States */}
@@ -542,7 +562,7 @@ export function ContactPage() {
                       <div className="flex flex-wrap gap-3 pt-1">
                         <a
                           href={mailtoHref}
-                          className="inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium bg-[#171717] text-white rounded-[3px] hover:bg-[#2A2A2A] transition-colors"
+                          className="inline-flex items-center gap-2 px-4 py-3 min-h-[44px] text-[13px] font-medium bg-[#4568FF] text-white rounded-[4px] hover:bg-[#2F52EB] transition-colors"
                         >
                           <Mail className="w-4 h-4" />
                           Open Email Draft
@@ -550,7 +570,7 @@ export function ContactPage() {
                         <button
                           type="button"
                           onClick={handleCopySummary}
-                          className="inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium bg-white text-[#171717] border border-[#EAEAEA] rounded-[3px] hover:border-[#171717] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-2 px-4 py-3 min-h-[44px] text-[13px] font-medium bg-white text-[#171717] border border-[#EAEAEA] rounded-[4px] hover:border-[#171717] transition-colors cursor-pointer"
                         >
                           <Copy className="w-4 h-4" />
                           {copied ? 'Copied Summary' : 'Copy Inquiry Summary'}
@@ -589,7 +609,7 @@ export function ContactPage() {
                       )}
                     </ActionButton>
                     <p className="text-[12.5px] text-[#707070]">
-                      Protected by server-side validation and spam filtering.
+                      No chatbots, no spam — you talk directly with our team within 1 business day.
                     </p>
                   </div>
                 </form>
@@ -652,7 +672,7 @@ export function ContactPage() {
                 <ol className="space-y-3 text-[14px] leading-relaxed text-[#707070]">
                   <li>
                     <span className="font-semibold text-[#171717] tabular-nums mr-1.5">01.</span>
-                    We review your goals, scope, and timeline.
+                    Our team reads your brief directly — no chatbots or automated scripts.
                   </li>
                   <li>
                     <span className="font-semibold text-[#171717] tabular-nums mr-1.5">02.</span>

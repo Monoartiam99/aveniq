@@ -24,7 +24,7 @@ export function NotFoundPage() {
           The link may be outdated or mistyped. Head back to the homepage to explore our services
           and concept work.
         </p>
-        <LinkButton to="/" variant="dark" size="md">
+        <LinkButton to="/" variant="primary" size="md">
           <ArrowLeft className="w-4 h-4" />
           Return Home
         </LinkButton>

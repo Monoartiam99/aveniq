@@ -6,6 +6,7 @@ import {AgencyGeometryArtwork, MediaFrame} from '../components/MediaFrame';
 import {AveniqLogo} from '../components/AveniqLogo';
 import {LinkButton} from '../components/Button';
 import {Reveal} from '../components/Reveal';
+import portfolioArchImage from '../assets/images/portfolio_showcase_arch_1798630566506.jpg';
 
 const VALUES = [
   {
@@ -86,7 +87,7 @@ export function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
             <div className="lg:col-span-6">
               <MediaFrame
-                src="/src/assets/images/portfolio_showcase_arch_1798630566506.jpg"
+                src={portfolioArchImage}
                 alt="Quiet contemporary architectural studio interior representing the calm, intentional aesthetic of Aveniq Digital"
                 aspectClass="aspect-[4/3] lg:h-full"
                 className="border border-[#EAEAEA] lg:h-full"
