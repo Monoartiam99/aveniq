@@ -1,0 +1,6 @@
+{
+  "name": "AVENIQ DIGITAL",
+  "description": "Global digital agency combining technology, creativity and marketing to help ambitious businesses establish, manage and grow their digital presence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
